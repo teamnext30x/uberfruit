@@ -12,12 +12,21 @@ export default function Home() {
         <span className="text-xl font-bold tracking-tight" style={{ color: principal }}>
           🍊 {producto.nombre}
         </span>
-        <a
-          href="#como-funciona"
-          className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:text-foreground"
-        >
-          Cómo funciona
-        </a>
+        <nav className="flex items-center gap-2">
+          <a
+            href="#como-funciona"
+            className="hidden rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:text-foreground sm:inline-block"
+          >
+            Cómo funciona
+          </a>
+          <a
+            href="#crear-cuenta"
+            className="rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition hover:opacity-90 sm:px-5"
+            style={{ background: principal }}
+          >
+            {producto.botonCuenta}
+          </a>
+        </nav>
       </header>
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6">
@@ -28,7 +37,7 @@ export default function Home() {
           </h1>
           <p className="max-w-2xl text-lg text-muted md:text-xl">{producto.subtitulo}</p>
           <a
-            href="#como-funciona"
+            href="#crear-cuenta"
             className="rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:scale-[1.03]"
             style={{ background: degradado }}
           >
@@ -65,6 +74,17 @@ export default function Home() {
                 <p className="text-muted">{b.texto}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Crear cuenta (en la Capa 2 se conecta el inicio de sesión con Google) */}
+        <section id="crear-cuenta" className="scroll-mt-6 py-16">
+          <div className="rounded-3xl border border-border bg-card p-8 text-center md:p-12">
+            <span className="mb-4 block text-4xl">🔑</span>
+            <h2 className="mb-4 text-2xl font-bold md:text-3xl" style={{ color: principal }}>
+              {producto.crearCuenta.titulo}
+            </h2>
+            <p className="mx-auto max-w-xl text-lg text-muted">{producto.crearCuenta.texto}</p>
           </div>
         </section>
       </main>
