@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Base neutra a propósito: en la Capa 1 cada producto aplica su propia marca. */
+/* Marca Uberfruit: fondo crema, texto verde oscuro, tarjetas verde suave. */
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --muted: #6b7280;
-  --card: #f9fafb;
-  --border: #e5e7eb;
+  --background: #fffdf7;
+  --foreground: #1b3a1e;
+  --muted: #55705a;
+  --card: #f1f8e9;
+  --border: #dcedc8;
 }
 
 @theme inline {

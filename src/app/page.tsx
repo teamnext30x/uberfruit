@@ -9,7 +9,9 @@ export default function Home() {
       className="relative flex min-h-screen flex-col overflow-hidden"
     >
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-        <span className="text-xl font-bold tracking-tight">{producto.nombre}</span>
+        <span className="text-xl font-bold tracking-tight" style={{ color: principal }}>
+          🍊 {producto.nombre}
+        </span>
         <a
           href="#como-funciona"
           className="rounded-full border border-border px-5 py-2 text-sm font-semibold text-muted transition hover:text-foreground"
