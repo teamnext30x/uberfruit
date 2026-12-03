@@ -12,7 +12,7 @@ Las skills de cada capa actualizan este archivo. Escribe `/mi-progreso` para ver
 
 ## Link publicado
 
-(Se completa en la Capa 1)
+https://uberfruit-apex-cd9d.vercel.app
 
 ## Prompts
 
