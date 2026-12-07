@@ -5,6 +5,7 @@
       "name": "uberfruit",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start"],
+      "env": { "NODE_OPTIONS": "--use-system-ca" },
       "port": 3000
     }
   ]

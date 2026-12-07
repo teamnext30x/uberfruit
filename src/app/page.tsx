@@ -1,8 +1,17 @@
+import { withAuth } from "@workos-inc/authkit-nextjs";
+import { connection } from "next/server";
 import { producto } from "@/content/producto";
 
-export default function Home() {
+// La página revisa la sesión en cada visita, así que no se arma por adelantado.
+export const instant = false;
+
+export default async function Home() {
   const { principal, secundario } = producto.colores;
   const degradado = `linear-gradient(90deg, ${principal}, ${secundario})`;
+  // Si la persona ya inició sesión, los botones la llevan a su cuenta.
+  await connection();
+  const { user } = await withAuth();
+  const destino = user ? "/mi-cuenta" : "/sign-up";
 
   return (
     <div
@@ -19,12 +28,20 @@ export default function Home() {
           >
             Cómo funciona
           </a>
+          {!user && (
+            <a
+              href="/sign-in"
+              className="px-2 py-2 text-sm font-semibold whitespace-nowrap text-muted transition hover:text-foreground"
+            >
+              {producto.botonEntrar}
+            </a>
+          )}
           <a
-            href="#crear-cuenta"
+            href={destino}
             className="rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition hover:opacity-90 sm:px-5"
             style={{ background: principal }}
           >
-            {producto.botonCuenta}
+            {user ? producto.botonMiCuenta : producto.botonCuenta}
           </a>
         </nav>
       </header>
@@ -37,11 +54,11 @@ export default function Home() {
           </h1>
           <p className="max-w-2xl text-lg text-muted md:text-xl">{producto.subtitulo}</p>
           <a
-            href="#crear-cuenta"
+            href={destino}
             className="rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:scale-[1.03]"
             style={{ background: degradado }}
           >
-            {producto.botonPrincipal}
+            {user ? "Ir a mi cuenta" : producto.botonPrincipal}
           </a>
         </section>
 
@@ -84,7 +101,22 @@ export default function Home() {
             <h2 className="mb-4 text-2xl font-bold md:text-3xl" style={{ color: principal }}>
               {producto.crearCuenta.titulo}
             </h2>
-            <p className="mx-auto max-w-xl text-lg text-muted">{producto.crearCuenta.texto}</p>
+            <p className="mx-auto mb-8 max-w-xl text-lg text-muted">{producto.crearCuenta.texto}</p>
+            <a
+              href={destino}
+              className="inline-block rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:scale-[1.03]"
+              style={{ background: degradado }}
+            >
+              {user ? "Ir a mi cuenta" : producto.botonPrincipal}
+            </a>
+            {!user && (
+              <p className="mt-5 text-sm text-muted">
+                ¿Ya tienes cuenta?{" "}
+                <a href="/sign-in" className="font-semibold underline" style={{ color: principal }}>
+                  Inicia sesión
+                </a>
+              </p>
+            )}
           </div>
         </section>
       </main>

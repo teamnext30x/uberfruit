@@ -9,11 +9,13 @@ export const producto = {
     "Uberfruit conecta a agricultores y campesinos que tienen cosecha para vender con distribuidores y tiendas de barrio que buscan buenos proveedores de fruta.",
   botonPrincipal: "Crear mi cuenta gratis",
   botonCuenta: "Crear mi cuenta",
-  // Sección "Crear cuenta": por ahora avisa que viene pronto. En la Capa 2 se conecta el inicio de sesión con Google.
+  botonEntrar: "Iniciar sesión",
+  botonMiCuenta: "Mi cuenta",
+  // Sección "Crear cuenta": invita a registrarse con Google o con correo (WorkOS).
   crearCuenta: {
-    titulo: "¡Muy pronto podrás crear tu cuenta con Google!",
+    titulo: "Crea tu cuenta gratis",
     texto:
-      "Con tu cuenta vas a poder publicar tu fruta y avisar cuando algo te interese. Estamos terminando los últimos detalles.",
+      "Entra con tu cuenta de Google o con tu correo. Con tu cuenta vas a poder publicar tu fruta y avisar cuando algo te interese.",
   },
   pasos: [
     {
