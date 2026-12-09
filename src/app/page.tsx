@@ -1,6 +1,15 @@
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { connection } from "next/server";
 import { producto } from "@/content/producto";
+import { supabaseServidor } from "@/lib/supabase";
+
+const pesos = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
+
+// Convierte el número en un link de WhatsApp (si es un celular colombiano sin indicativo, le agrega el 57).
+function linkWhatsapp(numero: string) {
+  const digitos = numero.replace(/\D/g, "");
+  return `https://wa.me/${/^3\d{9}$/.test(digitos) ? "57" + digitos : digitos}`;
+}
 
 // La página revisa la sesión en cada visita, así que no se arma por adelantado.
 export const instant = false;
@@ -12,6 +21,21 @@ export default async function Home() {
   await connection();
   const { user } = await withAuth();
   const destino = user ? "/mi-cuenta" : "/sign-up";
+
+  // Las últimas frutas publicadas (todos las ven). El WhatsApp solo se pide si hay sesión iniciada.
+  const { data: frutas } = await supabaseServidor()
+    .from("publicaciones")
+    .select(user ? "id, fruta, kilos, precio_kilo, municipio, whatsapp" : "id, fruta, kilos, precio_kilo, municipio")
+    .order("created_at", { ascending: false })
+    .limit(24);
+  const lista = (frutas ?? []) as unknown as {
+    id: number;
+    fruta: string;
+    kilos: number;
+    precio_kilo: number;
+    municipio: string;
+    whatsapp?: string;
+  }[];
 
   return (
     <div
@@ -60,6 +84,50 @@ export default async function Home() {
           >
             {user ? "Ir a mi cuenta" : producto.botonPrincipal}
           </a>
+        </section>
+
+        {/* Frutas disponibles (datos reales de Supabase) */}
+        <section id="frutas" className="scroll-mt-6 py-16">
+          <h2 className="mb-3 text-3xl font-bold md:text-4xl">Frutas disponibles</h2>
+          <p className="mb-10 text-lg text-muted">Lo que están vendiendo ahora mismo los productores de Uberfruit.</p>
+          {lista.length === 0 ? (
+            <p className="rounded-2xl border border-dashed border-border p-7 text-muted">
+              Todavía no hay fruta publicada. ¡Sé el primero en publicar la tuya!
+            </p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-3">
+              {lista.map((f) => (
+                <div key={f.id} className="flex flex-col rounded-2xl border border-border bg-card p-6">
+                  <h3 className="mb-1 text-xl font-bold">{f.fruta}</h3>
+                  <p className="mb-1 text-2xl font-extrabold" style={{ color: principal }}>
+                    {pesos.format(Number(f.precio_kilo))}
+                    <span className="text-base font-semibold text-muted"> /kg</span>
+                  </p>
+                  <p className="mb-5 text-muted">
+                    {Number(f.kilos)} kg disponibles · 📍 {f.municipio}
+                  </p>
+                  {f.whatsapp ? (
+                    <a
+                      href={linkWhatsapp(f.whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto rounded-full px-5 py-2 text-center font-semibold text-white transition hover:opacity-90"
+                      style={{ background: secundario }}
+                    >
+                      Escribir por WhatsApp
+                    </a>
+                  ) : (
+                    <a
+                      href="/sign-in"
+                      className="mt-auto rounded-full border border-border px-5 py-2 text-center font-semibold text-muted transition hover:text-foreground"
+                    >
+                      Inicia sesión para contactar
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Cómo funciona */}
