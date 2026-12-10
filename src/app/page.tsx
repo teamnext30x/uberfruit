@@ -2,6 +2,7 @@ import { withAuth } from "@workos-inc/authkit-nextjs";
 import { connection } from "next/server";
 import { producto } from "@/content/producto";
 import { supabaseServidor } from "@/lib/supabase";
+import { AgenteVoz } from "./agente-voz";
 
 const pesos = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 
@@ -195,6 +196,9 @@ export default async function Home() {
         </span>
         <span>Hecho en NEXT</span>
       </footer>
+
+      {/* Agente de voz (ElevenLabs): botón flotante para hacerle preguntas */}
+      <AgenteVoz />
     </div>
   );
 }
