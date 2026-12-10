@@ -12,6 +12,8 @@
     "@supabase/supabase-js": "^2.120.0",
     "@workos-inc/authkit-nextjs": "^4.6.4",
     "next": "16.4.6",
+    "posthog-js": "^1.458.3",
+    "posthog-node": "^6.8.4",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

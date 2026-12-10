@@ -3,7 +3,9 @@
 import { withAuth } from "@workos-inc/authkit-nextjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { supabaseServidor } from "@/lib/supabase";
+import { contarEvento } from "@/lib/posthog-servidor";
 
 export async function publicarFruta(formData: FormData) {
   const { user } = await withAuth({ ensureSignedIn: true });
@@ -23,6 +25,9 @@ export async function publicarFruta(formData: FormData) {
     .insert({ user_id: user.id, fruta, kilos, precio_kilo, municipio, whatsapp });
 
   if (error) redirect("/mi-cuenta?aviso=error");
+
+  // Suma 1 al contador "fruta_publicada" en PostHog (después de responder, para no hacer esperar).
+  after(() => contarEvento(user.id, "fruta_publicada", { fruta: fruta.toLowerCase() }));
 
   revalidatePath("/");
   revalidatePath("/mi-cuenta");

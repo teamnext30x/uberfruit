@@ -57,7 +57,7 @@ export default async function MiCuenta({ searchParams }: { searchParams: Promise
       </header>
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-6 py-12">
-        <h1 className="mb-3 text-3xl font-extrabold md:text-4xl">¡Hola, {nombre}! 👋</h1>
+        <h1 className="ph-mask mb-3 text-3xl font-extrabold md:text-4xl">¡Hola, {nombre}! 👋</h1>
         <p className="mb-8 text-lg text-muted">
           Esta es tu cuenta de Uberfruit. Publica tu fruta y mira lo que tienes a la venta.
         </p>
@@ -146,7 +146,7 @@ export default async function MiCuenta({ searchParams }: { searchParams: Promise
           <p className="text-muted">Muy pronto verás aquí las frutas a las que les diste &quot;Me interesa&quot;.</p>
         </div>
 
-        <p className="mt-10 text-sm text-muted">Entraste como {user.email}</p>
+        <p className="ph-no-capture mt-10 text-sm text-muted">Entraste como {user.email}</p>
       </main>
 
       <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t border-border px-6 py-8 text-sm text-muted">

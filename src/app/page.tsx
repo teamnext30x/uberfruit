@@ -111,7 +111,7 @@ export default async function Home() {
                       href={linkWhatsapp(f.whatsapp)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto rounded-full px-5 py-2 text-center font-semibold text-white transition hover:opacity-90"
+                      className="ph-no-capture mt-auto rounded-full px-5 py-2 text-center font-semibold text-white transition hover:opacity-90"
                       style={{ background: secundario }}
                     >
                       Escribir por WhatsApp
